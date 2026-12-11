@@ -92,6 +92,9 @@ header .wrap{display:flex;align-items:center;gap:14px}
 .cart-item{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;border-bottom:1px solid var(--rule2)}
 .pic{width:34px;height:34px;border-radius:8px;background:var(--brand-l);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .pic svg{width:20px;height:20px}
+.pic-img{background:#fff;border:1px solid var(--rule);overflow:hidden;padding:0}
+.pic-img img{width:100%;height:100%;object-fit:contain;display:block}
+.pending-note{color:var(--soft);font-style:italic}
 .ci .pic{width:26px;height:26px;border-radius:6px}
 .ci .pic svg{width:15px;height:15px}
 .cart-item .info{flex:1}
@@ -298,6 +301,7 @@ footer{background:#fff}
       </div>
       <div class="tabchips">
         <div class="demos" id="demos">
+        <button data-demo="vkusy" aria-pressed="false"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Вкусы России</button>
         <button data-demo="platter" aria-pressed="true"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a5 5 0 0 1 5-5c3 0 5 2 6 4l2-1 1 2-2 1c0 3-2 5-5 5a6 6 0 0 1-6-4l-2 1-1-2z"/><circle cx="9.5" cy="14.5" r="1"/></svg>Мясная тарелка к столу</button>
         <button data-demo="bbq" aria-pressed="false"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 21 4"/><circle cx="8" cy="15" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="16" cy="7" r="2"/></svg>Шашлык на компанию</button>
         <button data-demo="breakfast" aria-pressed="false"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4c0 1-1 2-2 2v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-6c-1 0-2-1-2-2z"/></svg>Набор к завтраку</button>
@@ -357,53 +361,61 @@ footer{background:#fff}
 </footer>
 
 <script>
-/* ============ КАТАЛОГ (реальные товары «Мясницкий ряд», срез для демо) ============ */
-// price — руб/кг (unit 'кг') или руб/шт (unit 'шт'); pack — примерный вес упаковки (кг)
+/* ============ КАТАЛОГ ============
+   Названия, цены, единицы и фотографии взяты с shop.kolbasa.ru 11.12.2026.
+   price — руб/кг (unit 'кг') или руб/шт (unit 'шт'); pack — примерный вес упаковки (кг);
+   img — карточка товара на их же CDN; url — страница товара. */
 const CATALOG = [
-  // деликатесы / нарезка
-  {id:'buzhenina', name:'Буженина запечённая', cat:'деликатесы', price:960, unit:'кг', pack:0.3, stock:true, tags:['буженина','нарезка','деликатес','мясо']},
-  {id:'karbonad', name:'Карбонад копчёно-варёный «Российский»', cat:'деликатесы', price:699, unit:'кг', pack:0.3, stock:true, tags:['карбонад','нарезка','деликатес']},
-  {id:'balyk', name:'Балык сырокопчёный «Свиной»', cat:'деликатесы', price:1290, unit:'кг', pack:0.25, stock:true, tags:['балык','нарезка','деликатес']},
-  {id:'sheika', name:'Шейка копчёно-варёная «Московская»', cat:'деликатесы', price:890, unit:'кг', pack:0.3, stock:true, tags:['шейка','нарезка','деликатес']},
-  {id:'indeika_grill', name:'Индейка Гриль копчёно-варёная', cat:'деликатесы', price:730, unit:'кг', pack:0.25, stock:true, tags:['индейка','нарезка','деликатес','птица']},
-  {id:'rulet_kur', name:'Рулет «Куриный» копчёно-варёный', cat:'деликатесы', price:750, unit:'кг', pack:0.25, stock:true, tags:['рулет','курица','нарезка','деликатес']},
-  // сырокопчёные колбасы
-  {id:'salyami', name:'Колбаса сырокопчёная «Салями Бурбонская»', cat:'колбасы', price:1430, unit:'кг', pack:0.25, stock:true, tags:['салями','колбаса','нарезка','сырокопчёная']},
-  {id:'starorus', name:'Колбаса сырокопчёная «Старорусская трапеза»', cat:'колбасы', price:990, unit:'кг', pack:0.25, stock:true, tags:['сырокопчёная','колбаса','нарезка']},
-  {id:'servelat', name:'Сервелат «Московский» варёно-копчёный', cat:'колбасы', price:490, unit:'кг', pack:0.3, stock:true, tags:['сервелат','колбаса','нарезка']},
-  {id:'moskovskaya', name:'Колбаса варёно-копчёная «Московская» ГОСТ', cat:'колбасы', price:1080, unit:'кг', pack:0.3, stock:true, tags:['московская','колбаса','нарезка']},
-  {id:'pepperoni', name:'Колбаса сырокопчёная «Пепперони», 200 г', cat:'колбасы', price:249, unit:'шт', pack:0.2, stock:true, tags:['пепперони','колбаса','снек','пицца']},
-  // варёные колбасы
-  {id:'doktorskaya', name:'Колбаса варёная «Докторская» ГОСТ, 400 г', cat:'колбасы', price:189, unit:'шт', pack:0.4, stock:true, tags:['докторская','колбаса','бутерброд','завтрак']},
-  {id:'doktorskaya_nat', name:'Колбаса варёная «Докторская» в натуральной оболочке', cat:'колбасы', price:970, unit:'кг', pack:0.4, stock:true, tags:['докторская','колбаса','бутерброд','завтрак']},
-  {id:'vetchina', name:'Ветчина «Мясницкая» с карбонадом, 350 г', cat:'колбасы', price:199, unit:'шт', pack:0.35, stock:true, tags:['ветчина','бутерброд','завтрак','нарезка']},
-  // сосиски / сардельки / гриль
-  {id:'sosiski_mol', name:'Сосиски «Молочные» ГОСТ', cat:'сосиски', price:650, unit:'кг', pack:0.5, stock:true, tags:['сосиски','молочные','завтрак','дети']},
-  {id:'sosiski_myas', name:'Сосиски «Мясницкие», 420 г', cat:'сосиски', price:179, unit:'шт', pack:0.42, stock:true, tags:['сосиски','завтрак']},
-  {id:'sardelki', name:'Сардельки «Телячьи»', cat:'сосиски', price:690, unit:'кг', pack:0.5, stock:true, tags:['сардельки','гриль']},
-  {id:'kolbaski_baffalo', name:'Колбаски для гриля «Куриные с соусом Баффало»', cat:'гриль', price:490, unit:'кг', pack:0.5, stock:true, tags:['колбаски','гриль','курица','шашлык']},
-  // шашлык
-  {id:'shashlyk_okorok', name:'Шашлык из свиного окорока', cat:'шашлык', price:480, unit:'кг', pack:1, stock:true, tags:['шашлык','свинина','гриль']},
-  {id:'sheya_svin', name:'Шея свиная', cat:'шашлык', price:499, unit:'кг', pack:1, stock:true, tags:['шея','свинина','шашлык','гриль']},
-  {id:'okorok_bezkosti', name:'Окорок свиной без кости', cat:'шашлык', price:349, unit:'кг', pack:1, stock:true, tags:['окорок','свинина','шашлык']},
-  // сопутствующее
-  {id:'syr_ross', name:'Сыр Российский 45%, 200 г', cat:'сыры', price:189, unit:'шт', pack:0.2, stock:true, tags:['сыр','нарезка','бутерброд','завтрак']},
-  {id:'syr_maasdam', name:'Сыр Маасдам, 200 г', cat:'сыры', price:249, unit:'шт', pack:0.2, stock:true, tags:['сыр','нарезка','бутерброд']},
-  {id:'hleb', name:'Хлеб бородинский, 400 г', cat:'хлеб', price:69, unit:'шт', pack:0.4, stock:true, tags:['хлеб','бутерброд','завтрак']},
-  {id:'baton', name:'Батон нарезной, 400 г', cat:'хлеб', price:55, unit:'шт', pack:0.4, stock:true, tags:['батон','хлеб','завтрак','бутерброд']},
-  {id:'lavash', name:'Лаваш тонкий, 2 шт', cat:'хлеб', price:79, unit:'шт', pack:0.2, stock:true, tags:['лаваш','шашлык']},
-  {id:'sous_med', name:'Соус «Медово-горчичный», 330 г', cat:'соусы', price:129, unit:'шт', pack:0.33, stock:true, tags:['соус','горчичный','нарезка']},
-  {id:'sous_bbq', name:'Соус для шашлыка, 350 г', cat:'соусы', price:139, unit:'шт', pack:0.35, stock:true, tags:['соус','шашлык','гриль']},
-  {id:'gorchica', name:'Горчица русская, 170 г', cat:'соусы', price:69, unit:'шт', pack:0.17, stock:true, tags:['горчица','завтрак']},
-  {id:'ovoshi_gril', name:'Овощи для гриля (набор)', cat:'овощи', price:299, unit:'шт', pack:0.7, stock:true, tags:['овощи','гриль','шашлык']},
-  {id:'luk_marinad', name:'Лук маринованный, 300 г', cat:'овощи', price:99, unit:'шт', pack:0.3, stock:true, tags:['лук','шашлык','маринованный']},
-  {id:'kvas', name:'Квас живой «Муромский», 2 л', cat:'напитки', price:219, unit:'шт', pack:2, stock:true, tags:['квас','напиток','шашлык']},
-  {id:'maslo', name:'Масло сливочное 82,5%, 180 г', cat:'молочка', price:199, unit:'шт', pack:0.18, stock:true, tags:['масло','завтрак']},
-  {id:'yaica', name:'Яйца куриные С1, 10 шт', cat:'молочка', price:99, unit:'шт', pack:0.6, stock:true, tags:['яйца','завтрак','яичница']},
-  // нет в наличии (для демонстрации замены)
-  {id:'prosciutto', name:'Прошутто сыровяленое, 100 г', cat:'деликатесы', price:449, unit:'шт', pack:0.1, stock:false, tags:['прошутто','нарезка','деликатес'], repl:'balyk'},
-  {id:'basturma', name:'Бастурма говяжья, 150 г', cat:'деликатесы', price:399, unit:'шт', pack:0.15, stock:false, tags:['бастурма','нарезка','деликатес'], repl:'sheika'}
+  {id:'buzhenina', name:'Буженина запеченная', cat:'деликатесы', price:1280, unit:'кг', pack:0.3, stock:true, tags:['буженина','нарезка','деликатес','мясо'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/ec2/w7s031b2gxbbvuxlvgs91il2o4mydlkp/400_400_1/46dd95c2-f0e4-40ce-90e0-aa72d1d9dfe8_afc4202b-c88e-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/buzhenina_zapechennaya/'},
+  {id:'karbonad', name:'Карбонад копчено-вареный "Российский"', cat:'деликатесы', price:970, unit:'кг', pack:0.3, stock:true, tags:['карбонад','нарезка','деликатес'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/418/vp34vycxj6j13k6sob5myo4k5qfxpcy8/400_400_1/a5eea9b6-1883-4e3f-ae6b-79861fafed4f_b5722683-97f2-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/karbonad_kopcheno_varenyy_rossiyskiy_1/'},
+  {id:'balyk', name:'Балык сырокопченый "Свиной"', cat:'деликатесы', price:1290, unit:'кг', pack:0.25, stock:true, tags:['балык','нарезка','деликатес'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c71/kwby3otvl7fz7nvqqqn9y7ixgnq8sqpf/400_400_1/b309c40d-6f3c-4704-a807-4022bbe632a5_b5722020-97f2-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/balyk_syrokopchenyy_svinoy_1/'},
+  {id:'sheika', name:'Шейка копчено-вареная "Московская"', cat:'деликатесы', price:1190, unit:'кг', pack:0.3, stock:true, tags:['шейка','нарезка','деликатес'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c6f/cr0x25pocro8y37esunv91b7g0hdk3or/400_400_1/18c97bda-a166-4ee5-8321-4030cff71276_bb703e83-97f2-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sheyka_kopcheno_varenaya_moskovskaya_1/'},
+  {id:'indeika_grill', name:'Индейка Гриль копчено-вареная', cat:'деликатесы', price:890, unit:'кг', pack:0.25, stock:true, tags:['индейка','нарезка','деликатес','птица'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c69/z5pdamqfjgo7up3wsdgxdjdd5ifx16h8/400_400_1/5774be1a-92d6-4e26-8910-e9d231a91e67_c1676f10-97f2-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/indeyka_gril_kopcheno_varenaya_1/'},
+  {id:'rulet_kur', name:'Рулет "Куриный"  копчено-вареный', cat:'деликатесы', price:750, unit:'кг', pack:0.25, stock:true, tags:['рулет','курица','нарезка','деликатес'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c36/duimpd8w6piyekbfsxgqktln13wmk5i5/400_400_1/46092ac4-882b-45be-a7e5-6708b6332e8f_0bfc8509-984d-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/rulet_kurinyy_kopcheno_varenyy/'},
+  {id:'govyadina_syrov', name:'Говядина "Сыровяленая"', cat:'деликатесы', price:2390, unit:'кг', pack:0.2, stock:true, tags:['говядина','сыровяленая','нарезка','деликатес'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c59/zowy2f1fhkfybgvihbckcypmlf4ag9um/400_400_1/479bba70-3a23-44ac-978a-c0c6c1f1bf94_0bfc829f-984d-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/govyadina_syrovyalenaya/'},
+  {id:'salyami', name:'Колбаса сырокопченая "Салями Бурбонская"', cat:'колбасы', price:1590, unit:'кг', pack:0.25, stock:true, tags:['салями','колбаса','нарезка','сырокопченая'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/acc/wpdxheeddpxhx0c1zo40ohrlnn5hk9on/400_400_1/9a1ac18a-687a-4486-a26e-b4c28f02f0c1_97f8a9dd-9fbc-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_syrokopchenaya_salyami_burbonskaya/'},
+  {id:'starorus', name:'Колбаса сырокопченая "Старорусская трапеза"', cat:'колбасы', price:1790, unit:'кг', pack:0.25, stock:true, tags:['сырокопченая','колбаса','нарезка'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/6f4/benvf6nmcyis46z9pnn63luav9bv3ein/400_400_1/8b55cd6e-a6e7-4838-b152-6c65bd6a4d6a_97f8a8b0-9fbc-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_syrokopchenaya_starorusskaya_trapeza/'},
+  {id:'servelat', name:'Колбаса варено-копченая сервелат "Московский"', cat:'колбасы', price:590, unit:'кг', pack:0.3, stock:true, tags:['сервелат','колбаса','нарезка'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/749/pf5omvjumqwotrwclw1ihfjcfw9metuc/400_400_1/4e0e02a9-037c-4373-bd26-451c4789ad55_e6454492-ab6a-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_vareno_kopchenaya_servelat_moskovskiy/'},
+  {id:'moskovskaya', name:'Колбаса варено-копченая "Московская" ГОСТ', cat:'колбасы', price:1370, unit:'кг', pack:0.3, stock:true, tags:['московская','колбаса','нарезка'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/9b5/uuuhjxz6v58liue0sm14wd6bsczxdtjn/400_400_1/9629254b-5ca9-4bef-9c57-57cef6f6f125_e03de521-ab6a-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_vareno_kopchenaya_moskovskaya_gost/'},
+  {id:'pepperoni', name:'Колбаса сырокопченая "Пепперони", 200г', cat:'колбасы', price:299, unit:'шт', pack:0.2, stock:true, tags:['пепперони','колбаса','снек','пицца'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/43f/wgikrhg4b013pgvmc9wsiz6yh3q04nkr/400_400_1/2e1e31d2-4285-414d-8669-00a1186c96ae_97f8a610-9fbc-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_syrokopchenaya_pepperoni_200g/'},
+  {id:'doktorskaya', name:'Колбаса вареная "Докторская" ГОСТ, 400г', cat:'колбасы', price:199, unit:'шт', pack:0.4, stock:true, tags:['докторская','колбаса','бутерброд','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/910/vyg9lxis3mk8s9jza0wedgx5k9lbfsen/400_400_1/3b5126f1-bded-49e0-9649-d232014ce356_badc21bd-9bdc-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_varenaya_doktorskaya_gost_400g_1/'},
+  {id:'doktorskaya_nat', name:'Колбаса вареная "Докторская" в натуральной оболочке', cat:'колбасы', price:970, unit:'кг', pack:0.4, stock:true, tags:['докторская','колбаса','бутерброд','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/aa7/jxer2r4b0miaw6d89jbcxn95z0m9340u/400_400_1/417f7a80-f4a5-4235-bcf7-3d89baf3db0c_ea2b374d-9cb6-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_varenaya_doktorskaya_v_naturalnoy_obolochke/'},
+  {id:'vetchina', name:'Ветчина "Мясницкая" с карбонадом, 350г', cat:'колбасы', price:199, unit:'шт', pack:0.35, stock:true, tags:['ветчина','бутерброд','завтрак','нарезка'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/246/2xk6kpcouxorhu5vr5yx77cm3nuwmj53/400_400_1/63240374-994f-4729-b7e6-a0668b7d0b57_c0d6eb54-9bdc-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/vetchina_myasnitskaya_s_karbonadom_350g/'},
+  {id:'sosiski_mol', name:'Сосиски "Молочные" ГОСТ', cat:'сосиски', price:650, unit:'кг', pack:0.5, stock:true, tags:['сосиски','молочные','завтрак','дети'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/fdb/819z7h7mvzev50gyt0p2y5x4lvi80k0m/400_400_1/df637cf4-2c61-4ccc-a35a-38b22fd1bdf9_1df25042-984d-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sosiski_molochnye_gost/'},
+  {id:'sosiski_myas', name:'Сосиски "Мясницкие"', cat:'сосиски', price:590, unit:'кг', pack:0.5, stock:true, tags:['сосиски','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/e77/34xp4g9jgljl48he2x56zydv0up296ji/400_400_1/5faa1ee3-c705-40bb-a622-e7284c4a11b8_1df26636-984d-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sosiski_myasnitskie/'},
+  {id:'sardelki', name:'Сардельки "Телячьи"', cat:'сосиски', price:690, unit:'кг', pack:0.5, stock:true, tags:['сардельки','гриль'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/cbd/gk7lrkvox3f7a7widgviinktna686klx/400_400_1/31611b7b-b532-474e-bceb-dd715eafbcbb_17f57cb4-984d-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sardelki_telyachi/'},
+  {id:'kolbaski_gril', name:'Колбаски для жарки и гриля "Шашлычные", 500г', cat:'гриль', price:289, unit:'шт', pack:0.5, stock:true, tags:['колбаски','гриль','шашлык'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/507/en9ujx7tr1atlud3gwoahwf6lqchmfx7/400_400_1/d98e7a77-c329-41e9-81f2-e3e87271acb3_657925cb-351d-11ee-b32d-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbaski_dlya_zharki_i_grilya_shashlychnye_500g/'},
+  {id:'shashlyk_okorok', name:'Шашлык из свиного окорока', cat:'шашлык', price:570, unit:'кг', pack:1.0, stock:true, tags:['шашлык','свинина','гриль'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/82f/jcy0iwhrc4ugchvtk3ks9pj777mwodcm/400_400_1/e522e7f3-3a4f-4833-91b1-18403daacdef_055aaaa4-907a-11ef-b32d-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/shashlyk_iz_svinogo_okoroka/'},
+  {id:'sheya_svin', name:'Шея свиная', cat:'шашлык', price:730, unit:'кг', pack:1.0, stock:true, tags:['шея','свинина','шашлык','гриль'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/101/zrer1q2qweqcibag64hmne5rhk4obhep/400_400_1/e9de9dd2-51eb-468b-967d-224914ccfb2f_b625ba45-9a30-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sheya_svinaya_1/'},
+  {id:'okorok_bezkosti', name:'Окорок свиной без кости', cat:'шашлык', price:510, unit:'кг', pack:1.0, stock:true, tags:['окорок','свинина','шашлык'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/a59/bxel8by7ktgn2bmy5qb4b3y86bl3d6hn/400_400_1/d61b472c-57e5-4c98-8dc1-65450e9eba8b_b625b156-9a30-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/okorok_svinoy_bez_kosti/'},
+  {id:'syr_tilzit', name:'Сыр "Тильзитер", полутвердый, 45%, в/у, 1кг, вес.', cat:'сыры', price:850, unit:'кг', pack:1.0, stock:true, tags:['сыр','нарезка','бутерброд','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/535/2xc2sfp2406pj4866hkcdwba9y39web4/400_400_1/49497c13-ec5b-4e02-8b50-68a9e91da470_d4c13aa5-e3f6-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/syr_tilziter_polutverdyy_45_v_u_1kg_ves/'},
+  {id:'syr_kostroma', name:'Сыр "Старая Кострома", полутвердый, 4 месяца выдержки, 50%, вес., БЗМЖ', cat:'сыры', price:1950, unit:'кг', pack:1.0, stock:true, tags:['сыр','нарезка','деликатес'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/bef/6gbhd9pn21hecdzp8qyjs91yh1b8yaub/400_400_1/9ac5505f-33e3-46a3-bbbb-d0542614442e_94526251-e29d-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/syr_staraya_kostroma_polutverdyy_4_mesyatsa_vyderzhki_50_ves_bzmzh/'},
+  {id:'hleb_darn', name:'Хлеб "Дарницкий",ржано-пшеничный на закваске, 350г', cat:'хлеб', price:55, unit:'шт', pack:0.35, stock:true, tags:['хлеб','бутерброд','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/bd7/due9i1hdtwji32hk52ul855hqxhhnhti/400_400_1/a35f198d-1d2a-436b-8540-aaf10c23a2d2_50f89197-63f4-11f1-b333-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/khleb_darnitskiy_rzhano_pshenichnyy_na_zakvaske_350g/'},
+  {id:'baton', name:'Батон нарезной, 500г', cat:'хлеб', price:68, unit:'шт', pack:0.5, stock:true, tags:['батон','хлеб','завтрак','бутерброд'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/d41/efvtu40nc86zm1mlcavbrzu9i7ml2m4y/400_400_1/fcfdfc38-a35e-4d74-b5d6-ead3416b515d_74f73e72-4055-11ef-b32d-005056bc3f87.webp', url:'https://shop.kolbasa.ru/catalog/product/baton_nareznoy_500g/'},
+  {id:'pampushki', name:'Хлеб пампушки, ржаные, с чесноком, 200г', cat:'хлеб', price:129, unit:'шт', pack:0.2, stock:true, tags:['пампушки','хлеб','шашлык','чеснок'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/1c4/vhutts11b07tm56fx2top31ny3vfym7a/400_400_1/dd393bad-b90d-4e0a-9aa5-01f3f43cf349_af6976a5-97f2-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/khleb_pampushki_rzhanye_s_chesnokom_200g/'},
+  {id:'sous_med', name:'Соус "Медово-горчичный", 330г', cat:'соусы', price:199, unit:'шт', pack:0.33, stock:true, tags:['соус','горчичный','нарезка'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/589/1477czum4lxih8zy4jkw0anm9uc6r60w/400_400_1/e59202df-944a-4245-8c46-d1814eb1b01a_adcb71be-97ea-11f1-b334-005056bc3f87.webp', url:'https://shop.kolbasa.ru/catalog/product/sous_medovo_gorchichnyy_330g/'},
+  {id:'sous_brusn', name:'Соус "Кинто", "4 перца", брусничный, 320г', cat:'соусы', price:329, unit:'шт', pack:0.32, stock:true, tags:['соус','брусничный','нарезка','ягоды'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/22d/ule1lq4jx938sxvjy7gtfml04aa6ham4/400_400_1/80dd19a2-5ada-4ef8-b765-4c4980d25f35_ff07ea0e-9835-11ee-b32d-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sous_kinto_4_pertsa_brusnichnyy_320g/'},
+  {id:'sous_sacebeli', name:'Соус "Сацебели", 300г', cat:'соусы', price:199, unit:'шт', pack:0.3, stock:true, tags:['соус','шашлык','гриль'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/834/50yhkj7i2osdgp63iuv7ph5inne04obf/400_400_1/5a52c359-7c5b-4535-8590-ec28a07ab777_adcb68ab-97ea-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/sous_satsebeli_300g/'},
+  {id:'gorchica', name:'Горчица "Smart food", "Русская", 200г', cat:'соусы', price:90, unit:'шт', pack:0.2, stock:true, tags:['горчица','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/e11/idris8flw3xsns6bv7vhfjdd6r65k6b4/400_400_1/d38c7569-9912-4160-95c7-b05a9747e0cb_78674767-9077-11ef-b32d-005056bc3f87.webp', url:'https://shop.kolbasa.ru/catalog/product/gorchitsa_smart_food_russkaya_200g/'},
+  {id:'ovoshi_gril', name:'Овощи для гриля', cat:'овощи', price:390, unit:'кг', pack:1.0, stock:true, tags:['овощи','гриль','шашлык'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/3a0/hd890qzwe5ffp8wbci62j98io3dsqzg8/400_400_1/e86de30d-93d3-41c1-8857-816479a3217b_0e2834bf-4c09-11f0-b330-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/ovoshchi_dlya_grilya/'},
+  {id:'luk_rep', name:'Лук репчатый вес.', cat:'овощи', price:70, unit:'кг', pack:1.0, stock:true, tags:['лук','шашлык','овощи'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/0f4/5gqpjwg05v0yvgcacibdcuh7kgl109zn/400_400_1/751d9aab-2f9a-4343-9a2d-2becfb58022c_665e8b43-fdf5-11ec-b2c7-005056bc0f46.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/luk_repchatyy_ves/'},
+  {id:'ogurcy', name:'Огурцы маринованные, "Smart food", 680г', cat:'овощи', price:199, unit:'шт', pack:0.68, stock:true, tags:['огурцы','маринованные','закуска'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/a9d/1ns16oxw1l2shoz8as9gwrvze0kd9udu/400_400_1/b7873488-5533-4463-ba79-dd698c8b7871_b010219a-ea80-11ee-b32d-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/ogurtsy_marinovannye_smart_food_680g_st_b/'},
+  {id:'brusnika', name:'Брусника, "ФЭГ", протертая, с сахаром, банка пластиковая, 200г', cat:'ягоды', price:159, unit:'шт', pack:0.2, stock:true, tags:['брусника','ягоды','акцент'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/689/vo0yhuw7dxslcsyotp8uv8gpyus8cwfr/400_400_1/627cdca2-c139-4545-bcf7-44c480399caf_56a4323a-e819-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/brusnika_feg_protertaya_s_sakharom_banka_plastikovaya_200g/'},
+  {id:'kvas', name:'Квас живой, "Smart food", "Муромский", 2л', cat:'напитки', price:219, unit:'шт', pack:2.0, stock:true, tags:['квас','напиток','шашлык'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/e6a/c7zkqwo9i985i7esk8pxd7wc83ov5e9s/400_400_1/6832cbd1-bc70-4822-b23d-ac8e8920ec9d_c71fc185-a5eb-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kvas_zhivoy_smart_food_muromskiy_2l/'},
+  {id:'mors_brusn', name:'Морс, "Smart food", из смеси брусники, клюквы, черники, 1л, бут. ПЭТ', cat:'напитки', price:220, unit:'шт', pack:1.0, stock:true, tags:['морс','напиток','брусника','ягоды'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/851/einj1v91i3l4nzqnkag5y2xtu9szyzpl/400_400_1/dc759f6b-eaaa-42e0-8f49-c011331ca473_cc14e324-a6a2-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/mors_smart_food_iz_smesi_brusniki_klyukvy_cherniki_1l_but_pet/'},
+  {id:'maslo', name:'Масло сливочное "Традиционное" 82.5%, 180г, БЗМЖ', cat:'молочка', price:229, unit:'шт', pack:0.18, stock:true, tags:['масло','завтрак'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/978/rf2p5u6i6zn15nwd1pbis7gx0pa9lszo/400_400_1/826ecc19-f363-4a02-bd5d-e7ca7b50838d_293ec733-d743-11f0-b331-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/maslo_slivochnoe_traditsionnoe_82_5_180g_bzmzh/'},
+  {id:'yaica', name:'Яйцо куриное, "Милтэн", C1, 10шт', cat:'молочка', price:119, unit:'шт', pack:0.6, stock:true, tags:['яйца','завтрак','яичница'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/cc3/4hu0yipycaq3a2vbh9hibtda52vcg308/400_400_1/c10f9974-2706-499a-839d-a82dae7c5fdf_a299c424-9077-11ef-b32d-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/yaytso_kurinoe_milten_c1_10sht/'},
+  {id:'vetchina_moroshka', name:'Ветчина копчено-вареная "Карельская с морошкой", 80г', cat:'вкусы-россии', price:119, unit:'шт', pack:0.08, stock:true, tags:['морошка','вкусы россии','регион','нарезка','деликатес','карелия'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/887/md0996nd45cyncxfsz1k1c5uzm02ezoq/400_400_1/c9262137-7d40-4b05-8e33-67f3c39a4a6e_adcb7330-97ea-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/vetchina_kopcheno_varenaya_karelskaya_s_moroshkoy_80g/'},
+  // Остальные три позиции линейки «Вкусы России» в онлайн-каталоге не опубликованы.
+  // Цена и фасовка — по аналогии с карельской (80 г / 119 ₽); заменить, когда комбинат даст прайс и фото.
+  {id:'mozaika', name:'Колбаса "Мозаика" с чернилами каракатицы, 80г', cat:'вкусы-россии', price:119, unit:'шт', pack:0.08, stock:true, pending:true, region:'Дальний Восток', tags:['мозаика','каракатица','вкусы россии','регион','нарезка','деликатес','дальний восток']},
+  {id:'shartan', name:'Шартан запеченный, 80г', cat:'вкусы-россии', price:119, unit:'шт', pack:0.08, stock:true, pending:true, region:'Чувашия', tags:['шартан','вкусы россии','регион','нарезка','деликатес','чувашия']},
+  {id:'okorok_brusnika', name:'Окорок таежный с брусникой, 80г', cat:'вкусы-россии', price:119, unit:'шт', pack:0.08, stock:true, pending:true, region:'Сибирь', tags:['таёжный','таежный','брусника','вкусы россии','регион','нарезка','деликатес','сибирь']},
+  // Наличие двух позиций ниже выключено, чтобы показать подбор замены. На сайте они есть.
+  {id:'proshutto', name:'Колбаса сырокопченая "Прошутто", 90г', cat:'колбасы', price:229, unit:'шт', pack:0.09, stock:false, repl:'balyk', tags:['прошутто','нарезка','деликатес','сырокопченая'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/646/x712tq4rlwnjbde30yhrwm5rl62am5s1/400_400_1/b5e1e3d5-548c-4a1d-8785-703fe0830168_c3c1dad5-9b06-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_syrokopchenaya_proshutto_90g/'},
+  {id:'milano', name:'Колбаса сыровяленая "Милано", 90г', cat:'колбасы', price:149, unit:'шт', pack:0.09, stock:false, repl:'salyami', tags:['милано','нарезка','деликатес','сыровяленая'], img:'https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/d66/5pbs3lsvzqx4o9aormhkvhklpp2uy6s0/400_400_1/5eedfb69-713a-4097-be0c-965967f1c1be_c468129b-9ade-11f1-b334-005056bc3f87.resize1.webp', url:'https://shop.kolbasa.ru/catalog/product/kolbasa_syrovyalenaya_milano_90g/'}
 ];
+
 const byId = Object.fromEntries(CATALOG.map(p=>[p.id,p]));
 
 /* ============ ВСТРОЕННЫЕ SVG-ИКОНКИ КАТЕГОРИЙ ============ */
@@ -427,22 +439,38 @@ const ICONS={
   'овощи':S('<path d="M4 20C4 11 11 4 20 4c0 9-7 16-16 16z"/><path d="M4 20 14 10"/>'),
   // соусы — бутылка
   'соусы':S('<path d="M10 2h4v3l1 2v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V7l1-2z"/><path d="M9 12h6"/>'),
+  'молочка':S('<path d="M8 3h8l-1 3v3l2 4v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-6l2-4V6z"/>'),
+  // вкусы России — мозаика из четырёх регионов
+  'вкусы-россии':S('<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'),
+  // ягоды — брусника/морошка
+  'ягоды':S('<circle cx="9" cy="15" r="3.2"/><circle cx="15.5" cy="16" r="2.6"/><path d="M9 11.8V8m0 0c-1.6-.6-2.6-2-2.6-3.6 1.8 0 3.2 1.1 3.8 2.6"/>'),
   // напитки — стакан
   'напитки':S('<path d="M6 4h12l-1.5 16a1 1 0 0 1-1 1H8.5a1 1 0 0 1-1-1z"/><path d="M6.5 9h11"/>')
 };
 function catIcon(cat){ return ICONS[cat] || S('<circle cx="12" cy="12" r="9"/>'); }
+// фотография товара с shop.kolbasa.ru; если её нет — иконка категории
+function thumb(p){ return p.img ? `<span class="pic pic-img"><img src="${p.img}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.outerHTML=''"></span>` : catIcon(p.cat); }
 
 
-/* ============ НАБОРЫ ПОД ПОВОД ============ */
+/* ============ НАБОРЫ ПОД ПОВОД ============
+   per   — килограммов на гостя (весовые позиции)
+   packs — одна упаковка на N гостей (штучные нарезки)
+   base  — базовые позиции набора                                        */
 const SETS = {
-  // Простая мясная нарезка — колбасы и доступные деликатесы, тонко нарезано
-  platter: {title:'Мясная нарезка', per:{doktorskaya_nat:0.1, servelat:0.1, karbonad:0.1, moskovskaya:0.1}, base:{syr_ross:1, hleb:1, sous_med:1}},
-  // Премиальное ассорти деликатесов — балык, сырокопчёная салями, шейка, дороже и разнообразнее
-  deluxe: {title:'Ассорти деликатесов', per:{balyk:0.09, salyami:0.09, sheika:0.09, buzhenina:0.09, indeika_grill:0.08}, base:{syr_maasdam:1, syr_ross:1, hleb:1, sous_med:1}},
-  // Праздничный стол — деликатесы + колбасы + сыры + хлеб + соусы, самый широкий
-  feast: {title:'Праздничный стол', per:{buzhenina:0.08, balyk:0.08, salyami:0.08, servelat:0.08, sheika:0.07, indeika_grill:0.07}, base:{syr_maasdam:1, syr_ross:1, hleb:1, baton:1, sous_med:1, sous_bbq:1}},
-  bbq: {title:'Шашлык на компанию', per:{sheya_svin:0.35}, base:{ovoshi_gril:1, luk_marinad:1, sous_bbq:1, lavash:1, kvas:1}},
-  breakfast: {title:'Набор к завтраку', per:{}, base:{doktorskaya:1, vetchina:1, sosiski_mol:0.5, syr_ross:1, baton:1, maslo:1, yaica:1}}
+  // Простая мясная нарезка — колбасы и доступные деликатесы
+  platter: {title:'Мясная нарезка', per:{doktorskaya_nat:0.1, servelat:0.1, karbonad:0.1, moskovskaya:0.1}, base:{syr_tilzit:0.3, hleb_darn:1, sous_med:1}},
+  // Премиальное ассорти деликатесов
+  deluxe: {title:'Ассорти деликатесов', per:{balyk:0.09, salyami:0.09, sheika:0.09, buzhenina:0.09, indeika_grill:0.08}, base:{syr_kostroma:0.3, hleb_darn:1, sous_med:1}},
+  // Праздничный стол — самый широкий
+  feast: {title:'Праздничный стол', per:{buzhenina:0.08, balyk:0.08, salyami:0.08, servelat:0.08, sheika:0.07, indeika_grill:0.07}, base:{syr_kostroma:0.3, syr_tilzit:0.3, hleb_darn:1, baton:1, sous_med:1, ogurcy:1}},
+  // «Вкусы России» — четыре региональные нарезки по 80 г (одна упаковка на двоих)
+  // плюс весовой балык для объёма, сыр, хлеб и ягодные акценты
+  vkusy: {title:'Вкусы России',
+          packs:{vetchina_moroshka:4, mozaika:4, shartan:4, okorok_brusnika:4},   // в пачке 6 ломтиков: одна на четверых
+          per:{balyk:0.08},
+          base:{syr_kostroma:0.25, hleb_darn:1, brusnika:1, sous_brusn:1}},
+  bbq: {title:'Шашлык на компанию', per:{sheya_svin:0.35}, base:{ovoshi_gril:0.7, luk_rep:0.3, sous_sacebeli:1, pampushki:1, kvas:1}},
+  breakfast: {title:'Набор к завтраку', per:{}, base:{doktorskaya:1, vetchina:1, sosiski_mol:0.5, syr_tilzit:0.2, baton:1, maslo:1, yaica:1}}
 };
 
 let cart = {};
@@ -475,8 +503,8 @@ function renderCart(){
   body.innerHTML=ids.map(id=>{
     const p=byId[id], q=cart[id].qty; const cost=lineCost(p,q); goods+=cost;
     return `<div class="cart-item">
-      ${catIcon(p.cat)}
-      <div class="info"><div class="nm">${p.name}</div><div class="meta">${qlabel(p,q)} · ${p.unit==='кг'?rub(p.price)+'/кг':rub(p.price)+'/шт'}</div></div>
+      ${thumb(p)}
+      <div class="info"><div class="nm">${p.name}</div><div class="meta">${qlabel(p,q)} · ${p.unit==='кг'?rub(p.price)+'/кг':rub(p.price)+'/шт'}${p.pending?' · <span class="pending-note">цена уточняется</span>':''}</div></div>
       <div class="pr">${rub(cost)}</div>
       <button class="rm" data-rm="${id}" title="Убрать">✕</button>
     </div>`;
@@ -507,7 +535,7 @@ function buildCartMsg(added, opts={}){
   let repls=[];
   added.forEach(a=>{
     const p=a.used, q=a.qty;
-    html+=`<div class="ci">${catIcon(p.cat)}<span class="nm">${p.name}</span><span class="qt">${qlabel(p,q)}</span><span class="pr">${rub(lineCost(p,q))}</span></div>`;
+    html+=`<div class="ci">${thumb(p)}<span class="nm">${p.name}</span><span class="qt">${qlabel(p,q)}</span><span class="pr">${rub(lineCost(p,q))}</span></div>`;
     if(a.replaced) repls.push(`«${a.replaced.name}» нет в наличии — заменил на «${p.name}»`);
   });
   html+='</div>';
@@ -526,6 +554,10 @@ function parseBudget(t){ const m=t.match(/(\d[\d\s]{2,})\s*(руб|₽|р\b)/); 
 function buildSet(key, guests, budget){
   const set=SETS[key]; cart={};
   const added=[];
+  // штучные нарезки: одна упаковка на N гостей
+  Object.entries(set.packs||{}).forEach(([id,perGuests])=>{
+    const a=addToCart(id, Math.max(1, Math.ceil(guests/perGuests))); if(a) added.push(a);
+  });
   // per-guest позиции (вес × гости)
   Object.entries(set.per||{}).forEach(([id,perKg])=>{
     const a=addToCart(id, perKg*guests); if(a) added.push(a);
@@ -554,6 +586,15 @@ function handle(q){
   const guests=parseGuests(t);
   const budget=parseBudget(t);
 
+  // «Вкусы России» — вся линейка на одной доске, герой линейки в наличии (проверяем первым)
+  // Если человек уже в режиме «Вкусы России», общий запрос про нарезку остаётся здесь —
+  // кроме случая, когда он явно назвал другой набор.
+  const VKUSY=/(вкусы росси|вкус росси|четыре регион|региональн|по регионам|мозаик|шартан|морошк|брусник|та[ёе]жн|карели|чуваши|дальн\w* восток|сибир)/;
+  const OTHER_SET=/(шашлык|гриль|мангал|на природ|на дач|пикник|завтрак|бутерброд|к чаю|перекус|на утро|ассорти|деликатес|премиум|изысканн|праздни|торжеств|юбилей|день рожден|новый год)/;
+  if(VKUSY.test(t) || (currentDemo==='vkusy' && !OTHER_SET.test(t) && /(нарезк|тарелк|к столу|на стол|гост|персон|человек)/.test(t))){
+    const added=buildSet('vkusy', guests, budget);
+    return buildCartMsg(added,{intro:`«Вкусы России» на ${guests} ${plural(guests,['гостя','гостей','гостей'])} — вся страна на одной доске, от Карелии до Сибири. ${(()=>{const n=Math.round(Math.ceil(guests/4)*6*4/guests);return `В каждой пачке 6 ломтиков — выходит по ${n} ${plural(n,['ломтику','ломтика','ломтиков'])} на гостя.`;})()} Добавил балык для объёма, сыр, хлеб и брусничные акценты:`, budget});
+  }
   // Праздничный стол — самый широкий (проверяем первым)
   if(/(праздни|торжеств|на юбилей|на день рожден|новый год|застол|широк)/.test(t) && !/шашлык|гриль/.test(t)){
     const added=buildSet('feast', guests, budget);
@@ -589,10 +630,13 @@ function handle(q){
     renderCart();
     return buildCartMsg(added,{intro:'Нашёл по вашему запросу и добавил:'});
   }
-  botMsg('Соберу набор под повод. Попробуйте: «мясная нарезка на 6 гостей», «шашлык на 8 человек», «набор к завтраку» — или назовите деликатес: буженина, салями, балык.');
+  botMsg('Соберу набор под повод. Попробуйте: «вкусы России на 8 гостей», «мясная нарезка на 6 гостей», «шашлык на 8 человек», «набор к завтраку» — или назовите деликатес: буженина, салями, балык, шартан.');
 }
 
 const DEMO = {
+  vkusy: {sub:'Все вкусы России — соберу стол из региональных деликатесов',
+    chips:['вкусы России на 8 гостей','карельская ветчина с морошкой','нарезка на новогодний стол'],
+    greet:'Все вкусы России — у нас. В наличии карельская ветчина с морошкой: 6 ломтиков в пачке, ровно для мясной тарелки. Следом идут мозаика с чернилами каракатицы (Дальний Восток), шартан (Чувашия) и таёжный окорок с брусникой (Сибирь). На сколько гостей накрываем? Например: «вкусы России на 8 гостей».'},
   platter: {sub:'Соберу мясную тарелку к столу',
     chips:['мясная нарезка на 6 гостей','ассорти деликатесов к столу','что положить на праздничный стол'],
     greet:'Здравствуйте! Скажите, на сколько гостей и по какому поводу — соберу мясную тарелку из деликатесов. Например: «мясная нарезка на 6 гостей».'},
@@ -623,7 +667,40 @@ $('cartClear').addEventListener('click',()=>{ cart={}; renderCart(); });
 $('checkoutBtn').addEventListener('click',()=>{ openCheckout(); });
 $('clearChat').addEventListener('click',()=>{ setDemo(currentDemo); });
 
-setDemo('platter');
+/* ============ ДИПЛИНК: ?startapp=... / ?mode=... ============
+   Под рилс-ролик: max.ru/<bot>?startapp=vkusy  или  ...?startapp=vkusy8
+   Веб-лендинг:    kolbasa-agent-demo.html?mode=vkusy&guests=8
+   Карта: vkusy | stol | bbq | breakfast, необязательное число гостей сразу за ключом. */
+const DEEPLINK = {
+  vkusy:      {mode:'vkusy',     q:n=>`вкусы России на ${n} гостей`},
+  stol:       {mode:'platter',   q:n=>`мясная нарезка на ${n} гостей`},
+  assorti:    {mode:'platter',   q:n=>`ассорти деликатесов на ${n} гостей`},
+  prazdnik:   {mode:'platter',   q:n=>`праздничный стол на ${n} гостей`},
+  bbq:        {mode:'bbq',       q:n=>`шашлык на ${n} человек`},
+  shashlyk:   {mode:'bbq',       q:n=>`шашлык на ${n} человек`},
+  breakfast:  {mode:'breakfast', q:()=>'набор к завтраку'},
+  zavtrak:    {mode:'breakfast', q:()=>'набор к завтраку'}
+};
+
+function applyDeeplink(){
+  const sp = new URLSearchParams(location.search);
+  const raw = (sp.get('startapp') || sp.get('tgWebAppStartParam') || sp.get('mode') || '').toLowerCase().trim();
+  if(!raw){ setDemo('platter'); return; }
+  // ключ + необязательное число слитно: vkusy8, stol8, bbq12
+  const m = raw.match(/^([a-z_]+?)(\d+)?$/);
+  const key = m ? m[1] : raw;
+  const link = DEEPLINK[key];
+  if(!link){ setDemo('platter'); return; }
+  setDemo(link.mode);
+  const guests = parseInt(sp.get('guests') || (m && m[2]) || '', 10);
+  if(guests && guests > 0 && guests <= 100){
+    const q = link.q(guests);
+    userMsg(q);
+    handle(q);
+  }
+}
+
+applyDeeplink();
 renderCart();
 </script>
 <dialog class="co" id="coDialog" aria-labelledby="coTitle">

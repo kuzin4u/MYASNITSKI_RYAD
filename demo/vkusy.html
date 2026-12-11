@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вкусы России — четыре региона на одной доске · Мясницкий ряд</title>
+<meta name="description" content="Соберу новогодний стол из четырёх региональных деликатесов: Мозаика с чернилами каракатицы, запечённый шартан, таёжный окорок с брусникой, ветчина с морошкой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#D10F35;--brand-d:#A70B2A;--brand-l:#FDEEF1;--ink:#1A1A1A;--soft:#6B6B6B;--rule:#E8E2E0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.hero{padding:46px 0 34px;text-align:center}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);background:var(--brand-l);border-radius:20px;padding:7px 15px}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.1;font-weight:800;margin:18px 0 12px;letter-spacing:-.02em}
+.lead{font-size:clamp(15px,3.6vw,18px);line-height:1.55;color:var(--soft);margin:0 auto;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:30px 0 6px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;text-align:left;background:#fdfaf9}
+.card .rg{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand)}
+.card .nm{font-size:14px;font-weight:600;margin-top:5px;line-height:1.35}
+.cta{display:block;margin:28px auto 0;max-width:420px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;border-radius:28px;padding:16px 22px;transition:transform .12s}
+.btn:active{transform:scale(.985)}
+.btn-main{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;box-shadow:0 10px 26px rgba(209,15,53,.26)}
+.btn-max{background:#fff;color:#12873C;box-shadow:inset 0 0 0 2px #12873C;margin-top:11px}
+.hint{font-size:12.5px;color:var(--soft);text-align:center;margin:16px 0 0;line-height:1.5}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:20px 0 34px;text-align:center;font-size:12px;color:var(--soft)}
+footer a{color:var(--soft)}
+.demo-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#9a9a9a;border-radius:4px;padding:3px 7px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">Вкусы России · Мясницкий ряд</span>
+    <h1>Четыре региона<br>на одной доске</h1>
+    <p class="lead">Скажите, сколько будет гостей — помощник соберёт нарезку, посчитает вес и сумму и отправит заказ в магазин.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="rg">Дальний Восток</div><div class="nm">Мозаика с чернилами каракатицы</div></div>
+    <div class="card"><div class="rg">Чувашия</div><div class="nm">Шартан запечённый</div></div>
+    <div class="card"><div class="rg">Сибирь</div><div class="nm">Окорок таёжный с брусникой</div></div>
+    <div class="card"><div class="rg">Карелия</div><div class="nm">Ветчина с морошкой</div></div>
+  </div>
+
+  <div class="cta">
+    <a class="btn btn-main" href="kolbasa-agent-demo.html?mode=vkusy&amp;guests=8">Собрать стол на 8 гостей</a>
+    <a class="btn btn-max" href="https://max.ru/se14410078_bot?startapp=vkusy8" onclick="return openMax('vkusy8', event)">Открыть помощника в MAX</a>
+    <p class="hint">Соберёт за 30 секунд. Количество гостей можно изменить в чате.</p>
+  </div>
+</div>
+
+<footer>
+  <span class="demo-tag">демо</span><br><br>
+  Прототип AI-помощника «Мясницкий ряд». Состав линейки и цены — ориентировочные, уточняются у комбината.<br>
+  <a href="MYASNITSKIY.html">На главную демо</a>
+</footer>
+
+<script>
+/* ============ ЗАПУСК MAX БЕЗ ПРОМЕЖУТОЧНОЙ СТРАНИЦЫ ============
+   https://max.ru/<bot>?startapp=...  открывает карточку бота с кнопкой «Запустить бота».
+   max://max.ru/<bot>?startapp=...    — та же ссылка, которую эта кнопка и вызывает,
+   то есть приложение открывается сразу, без лишнего экрана.
+   Если MAX не установлен, схема ничего не делает — через 1,4 с уводим на https-карточку,
+   где человеку предложат скачать приложение. */
+(function(){
+  var BOT = 'se14410078_bot';
+  window.openMax = function(payload, ev){
+    if(ev && ev.preventDefault) ev.preventDefault();
+    var q    = payload ? ('?startapp=' + encodeURIComponent(payload)) : '?startapp';
+    var deep = 'max://max.ru/' + BOT + q;
+    var web  = 'https://max.ru/' + BOT + q;
+    var fallback = setTimeout(function(){ if(!document.hidden) location.href = web; }, 1400);
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) clearTimeout(fallback);   // приложение перехватило ссылку
+    }, {once:true});
+    location.href = deep;
+    return false;
+  };
+})();
+
+/* Прокидываем utm-метки дальше, чтобы переход с ролика не терялся в аналитике */
+(function(){
+  var sp = new URLSearchParams(location.search);
+  var keep = [];
+  sp.forEach(function(v,k){ if(/^utm_/.test(k) || k==='promo') keep.push(k+'='+encodeURIComponent(v)); });
+  if(!keep.length) return;
+  document.querySelectorAll('a[href*="kolbasa-agent-demo"]').forEach(function(a){
+    a.href += '&' + keep.join('&');
+  });
+})();
+</script>
+
+</body>
+</html>

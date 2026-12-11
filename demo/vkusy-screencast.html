@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кадр 8 — помощник собирает стол · Мясницкий ряд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#D10F35;--brand-d:#A70B2A;--brand-l:#FDEEF1;--ink:#15120F;--soft:#7A736E;--rule:#EDE7E4;--bg:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B0B0C;overflow:hidden}
+body{font-family:Montserrat,system-ui,sans-serif}
+#stage{width:1080px;height:1920px;background:var(--bg);position:absolute;left:0;top:0;overflow:hidden;transform-origin:top left;
+       display:flex;flex-direction:column}
+
+/* ---------- шапка приложения ---------- */
+.top{height:168px;background:linear-gradient(135deg,var(--brand),var(--brand-d));display:flex;align-items:center;padding:0 54px;gap:26px;flex:none}
+.mark{width:92px;height:92px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.mark b{color:var(--brand);font-size:38px;font-weight:800;letter-spacing:-.03em}
+.top .t1{color:#fff;font-size:38px;font-weight:800;letter-spacing:-.01em}
+.top .t2{color:#fff;font-size:26px;font-weight:500;opacity:.88;margin-top:4px}
+.chipbar{flex:none;padding:26px 54px 0}
+.chip{display:inline-block;background:var(--brand-l);color:var(--brand-d);font-size:26px;font-weight:700;padding:12px 24px;border-radius:30px}
+
+/* ---------- чат ---------- */
+.chat{flex:1 1 auto;min-height:0;padding:24px 54px 10px;display:flex;flex-direction:column;justify-content:flex-end}
+.bub{max-width:800px;font-size:31px;line-height:1.42;padding:24px 30px;border-radius:26px;margin-bottom:18px}
+.bub.bot{background:#F6F2F0;color:var(--ink);border-bottom-left-radius:8px}
+.bub.user{background:var(--brand);color:#fff;margin-left:auto;border-bottom-right-radius:8px;width:fit-content}
+.caret{display:inline-block;width:3px;height:34px;background:#fff;vertical-align:-6px;margin-left:3px}
+.dots{display:flex;gap:12px;padding:28px 32px;background:#F6F2F0;border-radius:26px;border-bottom-left-radius:8px;width:fit-content;margin-bottom:18px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#C6BDB8;display:block}
+
+/* ---------- корзина ---------- */
+.cart{flex:none;background:#fff;border-top:2px solid var(--rule);border-radius:44px 44px 0 0;
+      box-shadow:0 -24px 60px rgba(0,0,0,.10);padding:26px 54px 34px}
+.cart h3{font-size:28px;font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.cart h3 span{font-size:22px;font-weight:600;color:var(--soft)}
+.row{display:flex;align-items:center;gap:20px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.ph{width:76px;height:76px;border-radius:16px;background:#F6F2F0;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.ph .rg{font-size:16px;font-weight:700;color:var(--brand);text-align:center;line-height:1.1;padding:3px}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:25px;font-weight:600;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm i{font-style:normal;font-size:21px;color:var(--soft)}
+.pr{font-size:27px;font-weight:700;white-space:nowrap}
+.foot{display:flex;align-items:baseline;justify-content:space-between;margin-top:20px}
+.foot .l{font-size:28px;font-weight:600;color:var(--soft)}
+.foot .r{font-size:60px;font-weight:800;letter-spacing:-.02em}
+.deliv{font-size:25px;font-weight:700;color:#12873C;margin-top:6px}
+.btn{margin-top:22px;height:106px;border-radius:53px;background:linear-gradient(135deg,var(--brand),var(--brand-d));
+     color:#fff;font-size:33px;font-weight:800;display:flex;align-items:center;justify-content:center;
+     box-shadow:0 16px 40px rgba(209,15,53,.30)}
+
+/* ---------- служебное ---------- */
+#hud{position:fixed;left:14px;bottom:12px;color:#8A8A8A;font:500 13px/1.4 Montserrat,sans-serif;z-index:9;white-space:pre}
+body.clean #hud{display:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud"></div>
+
+<script>
+const ROWS = [
+ {
+  "name": "Ветчина копчено-вареная \"Карельская с морошкой\", 80г",
+  "q": "2 шт",
+  "sum": 238,
+  "img": "https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/887/md0996nd45cyncxfsz1k1c5uzm02ezoq/400_400_1/c9262137-7d40-4b05-8e33-67f3c39a4a6e_adcb7330-97ea-11f1-b334-005056bc3f87.resize1.webp",
+  "region": "Карелия"
+ },
+ {
+  "name": "Колбаса \"Мозаика\" с чернилами каракатицы, 80г",
+  "q": "2 шт",
+  "sum": 238,
+  "img": null,
+  "region": "Дальний Восток"
+ },
+ {
+  "name": "Шартан запеченный, 80г",
+  "q": "2 шт",
+  "sum": 238,
+  "img": null,
+  "region": "Чувашия"
+ },
+ {
+  "name": "Окорок таежный с брусникой, 80г",
+  "q": "2 шт",
+  "sum": 238,
+  "img": null,
+  "region": "Сибирь"
+ },
+ {
+  "name": "Балык сырокопченый \"Свиной\"",
+  "q": "640 г",
+  "sum": 825.6,
+  "img": "https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c71/kwby3otvl7fz7nvqqqn9y7ixgnq8sqpf/400_400_1/b309c40d-6f3c-4704-a807-4022bbe632a5_b5722020-97f2-11f1-b334-005056bc3f87.resize1.webp",
+  "region": null
+ },
+ {
+  "name": "Сыр \"Старая Кострома\", полутвердый, 4 месяца выдержки, 50%, вес., БЗМЖ",
+  "q": "250 г",
+  "sum": 487.5,
+  "img": "https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/bef/6gbhd9pn21hecdzp8qyjs91yh1b8yaub/400_400_1/9ac5505f-33e3-46a3-bbbb-d0542614442e_94526251-e29d-11f1-b334-005056bc3f87.resize1.webp",
+  "region": null
+ },
+ {
+  "name": "Хлеб \"Дарницкий\",ржано-пшеничный на закваске, 350г",
+  "q": "1 шт",
+  "sum": 55,
+  "img": "https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/bd7/due9i1hdtwji32hk52ul855hqxhhnhti/400_400_1/a35f198d-1d2a-436b-8540-aaf10c23a2d2_50f89197-63f4-11f1-b333-005056bc3f87.resize1.webp",
+  "region": null
+ },
+ {
+  "name": "Брусника, \"ФЭГ\", протертая, с сахаром, банка пластиковая, 200г",
+  "q": "1 шт",
+  "sum": 159,
+  "img": "https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/689/vo0yhuw7dxslcsyotp8uv8gpyus8cwfr/400_400_1/627cdca2-c139-4545-bcf7-44c480399caf_56a4323a-e819-11f1-b334-005056bc3f87.resize1.webp",
+  "region": null
+ },
+ {
+  "name": "Соус \"Кинто\", \"4 перца\", брусничный, 320г",
+  "q": "1 шт",
+  "sum": 329,
+  "img": "https://shop.kolbasa.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/22d/ule1lq4jx938sxvjy7gtfml04aa6ham4/400_400_1/80dd19a2-5ada-4ef8-b765-4c4980d25f35_ff07ea0e-9835-11ee-b32d-005056bc3f87.resize1.webp",
+  "region": null
+ }
+];
+const TOTAL = 2808;
+const QUERY = 'стол на 8 гостей';
+
+/* ---------- тайм-линия, секунды ---------- */
+const TL = {
+  long:  {type:[0.6,2.6], tap:[2.6,3.0], think:[3.0,3.8], rows:[3.8,8.3], sum:[8.3,10.5], cta:[10.5,12.0], end:12.0},
+  short: {type:[0.15,1.1], tap:[1.1,1.4], think:[1.4,1.8], rows:[1.8,3.5], sum:[3.5,4.2], cta:[4.2,4.5], end:4.5}
+};
+const sp = new URLSearchParams(location.search);
+const MODE = sp.get('mode') === 'short' ? 'short' : 'long';
+const T = TL[MODE];
+if (sp.get('clean') !== '0') document.body.classList.add('clean');
+
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const seg=(t,[a,b])=>clamp((t-a)/(b-a),0,1);
+const ease=x=>1-Math.pow(1-x,3);
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+
+function render(t){
+  const typed = Math.round(seg(t,T.type)*QUERY.length);
+  const showUser = t >= T.type[0];
+  const thinking = t >= T.think[0] && t < T.rows[0];
+  const nRows = Math.floor(seg(t,T.rows)*ROWS.length + 0.0001);
+  const shown = ROWS.slice(0, nRows);
+  const sumP = seg(t,T.sum);
+  const sum = sumP > 0 ? TOTAL*ease(sumP) : shown.reduce((s,r)=>s+r.sum,0);
+  const ctaP = seg(t,T.cta);
+  const pulse = ctaP>0 ? 1 + 0.02*Math.sin(ctaP*Math.PI*3) : 1;
+
+  let html = `
+  <div class="top">
+    <div class="mark"><b>МР</b></div>
+    <div><div class="t1">Помощник · Собрать стол</div><div class="t2">Мясницкий ряд</div></div>
+  </div>
+  <div class="chipbar"><span class="chip">Вкусы России</span></div>
+  <div class="chat">
+    <div class="bub bot">Соберу стол из четырёх региональных нарезок.<br>На сколько гостей?</div>`;
+  if (showUser) {
+    html += `<div class="bub user">${QUERY.slice(0,typed)}${typed<QUERY.length?'<span class="caret"></span>':''}</div>`;
+  }
+  if (thinking) {
+    const k = seg(t,T.think);
+    html += `<div class="dots">${[0,1,2].map(i=>`<i style="opacity:${0.35+0.65*Math.abs(Math.sin((k*3+i*0.33)*Math.PI))}"></i>`).join('')}</div>`;
+  }
+  html += `</div>`;
+
+  if (nRows > 0 || sumP > 0) {
+    html += `<div class="cart" style="transform:scale(${pulse.toFixed(4)});transform-origin:50% 100%">
+      <h3>Корзина <span>${shown.length} из ${ROWS.length}</span></h3>`;
+    shown.forEach((r,i)=>{
+      const age = t - (T.rows[0] + (i+1)*(T.rows[1]-T.rows[0])/ROWS.length);
+      const a = clamp(age/0.22,0,1);
+      const pic = r.img
+        ? `<img src="${r.img}" alt="">`
+        : `<span class="rg">${(r.region||'').replace(' ','<br>')}</span>`;
+      html += `<div class="row" style="opacity:${a.toFixed(3)};transform:translateY(${((1-ease(a))*26).toFixed(1)}px)">
+         <span class="ph">${pic}</span>
+         <span class="nm"><b>${r.name}</b><i>${r.q}</i></span>
+         <span class="pr">${rub(r.sum)}</span>
+       </div>`;
+    });
+    html += `<div class="foot"><span class="l">Итого</span><span class="r">${rub(sum)}</span></div>`;
+    if (sumP > 0.55) html += `<div class="deliv">Доставка бесплатно · сегодня</div>`;
+    if (ctaP > 0)   html += `<div class="btn">Оформить заказ</div>`;
+    html += `</div>`;
+  }
+  document.getElementById('stage').innerHTML = html;
+  document.getElementById('hud').textContent =
+    `t=${t.toFixed(2)} / ${T.end}  режим: ${MODE}   пробел — пауза, ←/→ — кадр, ?mode=short, ?clean=0`;
+}
+
+/* ---------- масштаб под окно ---------- */
+function fit(){
+  const k = Math.min(innerWidth/1080, innerHeight/1920);
+  const st = document.getElementById('stage');
+  st.style.transform = `translate(${(innerWidth-1080*k)/2}px, ${(innerHeight-1920*k)/2}px) scale(${k})`;
+}
+addEventListener('resize', fit); fit();
+
+/* ---------- проигрывание ---------- */
+let t0 = performance.now(), paused = false, cur = 0;
+const seek = sp.get('t');
+if (seek !== null) { paused = true; cur = parseFloat(seek)||0; }
+function loop(now){
+  if (!paused) { cur = ((now - t0)/1000) % T.end; }
+  render(cur);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+addEventListener('keydown', e=>{
+  if (e.code==='Space'){ e.preventDefault(); paused=!paused; if(!paused) t0=performance.now()-cur*1000; }
+  if (e.code==='ArrowRight'){ paused=true; cur=Math.min(T.end, cur+1/30); }
+  if (e.code==='ArrowLeft'){  paused=true; cur=Math.max(0, cur-1/30); }
+  if (e.code==='Home'){ paused=true; cur=0; }
+});
+window.__seek = s => { paused = true; cur = s; render(cur); };   // для покадрового захвата
+</script>
+</body>
+</html>
